@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jivan-pustak-v1';
+const CACHE_NAME = 'jivan-pustak-v2';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
