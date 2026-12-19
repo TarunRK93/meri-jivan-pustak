@@ -3,7 +3,7 @@
 <head>
   <link rel="manifest" href="./manifest.json">
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
   <title>Meri Jivan Pustak — Personal Life Journal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,13 +37,6 @@
     }
 
     * { box-sizing: border-box; }
-    <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js');
-    });
-  }
-</script>
 
     body {
       margin: 0;
@@ -57,20 +50,17 @@
       overflow-x: hidden;
     }
 
-    /* Subtle wood-grain table backdrop */
     .desk-surface {
       background-image:
         repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 18px),
         radial-gradient(ellipse at center, rgba(120, 72, 40, 0.18) 0%, rgba(0, 0, 0, 0.55) 100%);
     }
 
-    /* 3D Book Perspective */
     .book-stage {
       perspective: 2200px;
       perspective-origin: 50% 48%;
     }
 
-    /* Hardcover Closed Book */
     .hardcover {
       position: relative;
       width: min(92vw, 440px);
@@ -100,9 +90,7 @@
 
     .hardcover-spine {
       position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
+      left: 0; top: 0; bottom: 0;
       width: 34px;
       border-radius: 6px 0 0 6px;
       background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(255,220,170,0.08) 45%, rgba(0,0,0,0.35));
@@ -117,7 +105,6 @@
       box-shadow: inset 0 0 0 4px rgba(0,0,0,0.12), inset 0 0 0 5px rgba(212, 175, 55, 0.25);
     }
 
-    /* Open Book Spread */
     .open-book {
       position: relative;
       width: min(96vw, 1120px);
@@ -133,14 +120,11 @@
       transform-style: preserve-3d;
     }
 
-    /* Silk Bookmark Ribbon */
     .bookmark-ribbon {
       position: absolute;
-      top: -6px;
-      left: 50%;
+      top: -6px; left: 50%;
       transform: translateX(-50%);
-      width: 18px;
-      height: 54px;
+      width: 18px; height: 54px;
       background: linear-gradient(180deg, #991b1b 0%, #b91c1c 75%, #7f1d1d 100%);
       clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
       box-shadow: 0 4px 10px rgba(0,0,0,0.4);
@@ -148,7 +132,6 @@
       pointer-events: none;
     }
 
-    /* Stacked page edge illusion */
     .book-pages-shell {
       position: relative;
       display: grid;
@@ -157,19 +140,15 @@
       overflow: hidden;
       background: #e6dac4;
       box-shadow:
-        -6px 0 0 #d8cab2,
-        -10px 0 0 #ede3d1,
-        6px 0 0 #d8cab2,
-        10px 0 0 #ede3d1,
+        -6px 0 0 #d8cab2, -10px 0 0 #ede3d1,
+        6px 0 0 #d8cab2, 10px 0 0 #ede3d1,
         0 8px 24px rgba(0,0,0,0.35);
       min-height: min(72vh, 658px);
     }
 
     .book-spine-shadow {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
+      top: 0; bottom: 0; left: 50%;
       width: 56px;
       transform: translateX(-50%);
       background: linear-gradient(90deg, rgba(45,28,16,0) 0%, rgba(45,28,16,0.14) 38%, rgba(30,18,10,0.32) 50%, rgba(45,28,16,0.14) 62%, rgba(45,28,16,0) 100%);
@@ -177,7 +156,6 @@
       z-index: 20;
     }
 
-    /* Individual Paper Sheet */
     .paper-page {
       position: relative;
       background-color: var(--page-bg, var(--paper-cream));
@@ -201,16 +179,13 @@
     }
 
     .paper-lined {
-      background-image:
-        repeating-linear-gradient(transparent, transparent 31px, rgba(130, 105, 80, 0.14) 32px);
+      background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(130, 105, 80, 0.14) 32px);
       background-position: 0 18px;
     }
-
     .paper-dots {
       background-image: radial-gradient(rgba(120, 90, 60, 0.2) 1.1px, transparent 1.1px);
       background-size: 22px 22px;
     }
-
     .paper-grid {
       background-image:
         linear-gradient(to right, rgba(120, 90, 60, 0.08) 1px, transparent 1px),
@@ -218,7 +193,6 @@
       background-size: 24px 24px;
     }
 
-    /* Realistic Page Flip Animation */
     @keyframes flipNext {
       0% { transform: rotateY(0deg); filter: brightness(1); }
       45% { transform: rotateY(-12deg) scale(0.985); filter: brightness(0.94); }
@@ -232,7 +206,6 @@
     .anim-flip-next { animation: flipNext 0.52s cubic-bezier(0.22, 1, 0.36, 1); }
     .anim-flip-prev { animation: flipPrev 0.52s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* Decorative Page Borders */
     .decor-frame {
       position: relative;
       border-radius: 10px;
@@ -244,13 +217,11 @@
       flex-direction: column;
       transition: all 0.45s ease;
     }
-
     .decor-double { border-style: double; border-width: 4px; }
     .decor-dashed { border-style: dashed; border-width: 2px; }
     .decor-minimal { border-style: solid; border-width: 1px; box-shadow: none; }
     .decor-ornate { border-width: 2px; box-shadow: inset 0 0 0 5px rgba(255,255,255,0.6), inset 0 0 0 7px var(--accent-color, #b88a44); }
 
-    /* Polaroid Photo Frame */
     .photo-card {
       position: relative;
       background: #ffffff;
@@ -263,17 +234,14 @@
     .photo-card:hover { transform: scale(1.02) rotate(0deg) !important; box-shadow: 0 10px 24px rgba(0,0,0,0.18); z-index: 5; }
     .photo-tape {
       position: absolute;
-      top: -9px;
-      left: 50%;
+      top: -9px; left: 50%;
       transform: translateX(-50%) rotate(-2deg);
-      width: 58px;
-      height: 18px;
+      width: 58px; height: 18px;
       background: rgba(244, 224, 179, 0.78);
       border: 1px solid rgba(180, 150, 90, 0.25);
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
 
-    /* Writing Area */
     .journal-editor {
       width: 100%;
       min-height: 220px;
@@ -284,43 +252,24 @@
       line-height: 1.95;
       color: var(--ink);
     }
-
     .journal-editor:focus { outline: none; }
 
-    /* Edge Click Zones for Page Flipping */
     .edge-zone {
       position: absolute;
-      top: 0;
-      bottom: 0;
+      top: 0; bottom: 0;
       width: 22px;
       z-index: 25;
       cursor: pointer;
     }
-    .edge-zone:hover {
-      background: linear-gradient(90deg, rgba(212,175,55,0.14), transparent);
-    }
-    .edge-zone-right:hover {
-      background: linear-gradient(270deg, rgba(212,175,55,0.14), transparent);
-    }
+    .edge-zone:hover { background: linear-gradient(90deg, rgba(212,175,55,0.14), transparent); }
+    .edge-zone-right:hover { background: linear-gradient(270deg, rgba(212,175,55,0.14), transparent); }
 
-    /* Mobile Single-Page Responsive View */
     @media (max-width: 860px) {
-      .book-pages-shell {
-        grid-template-columns: 1fr;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-      }
-      .book-spine-shadow,
-      .bookmark-ribbon {
-        display: none;
-      }
-      .paper-page {
-        min-height: 68vh;
-        max-height: 74vh;
-        padding: 18px 16px 16px;
-      }
+      .book-pages-shell { grid-template-columns: 1fr; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+      .book-spine-shadow, .bookmark-ribbon { display: none; }
+      .paper-page { min-height: 68vh; max-height: 74vh; padding: 18px 16px 16px; }
     }
 
-    /* Soft Floating Toolbar */
     .toolbar-glass {
       background: rgba(34, 21, 15, 0.88);
       backdrop-filter: blur(12px);
@@ -328,18 +277,10 @@
       box-shadow: 0 14px 36px rgba(0,0,0,0.55);
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #d4af37 0%, #b88a28 100%);
-      color: #24130a;
-    }
-    .btn-gold:hover {
-      filter: brightness(1.08);
-    }
+    .btn-gold { background: linear-gradient(135deg, #d4af37 0%, #b88a28 100%); color: #24130a; }
+    .btn-gold:hover { filter: brightness(1.08); }
 
-    /* Toast */
-    .toast-enter {
-      animation: toastSlide 0.28s ease-out;
-    }
+    .toast-enter { animation: toastSlide 0.28s ease-out; }
     @keyframes toastSlide {
       from { transform: translate(-50%, 16px); opacity: 0; }
       to { transform: translate(-50%, 0); opacity: 1; }
@@ -348,7 +289,6 @@
 </head>
 <body class="desk-surface flex flex-col items-center justify-between min-h-screen px-2 sm:px-4 py-3 sm:py-4">
 
-  <!-- Top Mini Header -->
   <header class="w-full max-w-6xl flex items-center justify-between gap-3 px-2 mb-2 z-30">
     <div class="flex items-center gap-2.5">
       <button onclick="openCover()" class="flex items-center gap-2 text-amber-100/90 hover:text-amber-200 transition">
@@ -370,29 +310,18 @@
     </div>
   </header>
 
-  <!-- Main Book Stage -->
   <main class="book-stage flex-1 w-full flex items-center justify-center my-1 relative">
-
-    <!-- CLOSED HARDCOVER VIEW -->
     <div id="coverView" class="flex flex-col items-center justify-center gap-4">
       <div onclick="openBookTo(0)" class="hardcover flex flex-col items-center justify-center p-8 text-center select-none">
         <div class="hardcover-spine"></div>
         <div class="hardcover-frame flex flex-col items-center justify-between py-10 px-6">
           <div class="text-amber-300/80 text-xs tracking-[0.28em] uppercase font-semibold">✦ Personal Chronicle ✦</div>
-
           <div class="my-auto space-y-4">
-            <div id="coverEmblem" class="w-20 h-20 mx-auto rounded-full border-2 border-amber-400/60 bg-amber-950/50 flex items-center justify-center text-4xl shadow-inner overflow-hidden">
-              🪶
-            </div>
-            <h2 id="coverBookTitle" class="font-display text-3xl sm:text-4xl font-bold text-amber-200 drop-shadow leading-tight">
-              Meri Jivan Pustak
-            </h2>
+            <div id="coverEmblem" class="w-20 h-20 mx-auto rounded-full border-2 border-amber-400/60 bg-amber-950/50 flex items-center justify-center text-4xl shadow-inner overflow-hidden">🪶</div>
+            <h2 id="coverBookTitle" class="font-display text-3xl sm:text-4xl font-bold text-amber-200 drop-shadow leading-tight">Meri Jivan Pustak</h2>
             <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-amber-400/80 to-transparent mx-auto"></div>
-            <p id="coverSubtitle" class="font-elegant italic text-lg text-amber-100/85">
-              Janam Se Aaj Tak Aur Aage Ki Kahani
-            </p>
+            <p id="coverSubtitle" class="font-elegant italic text-lg text-amber-100/85">Janam Se Aaj Tak Aur Aage Ki Kahani</p>
           </div>
-
           <div class="space-y-1">
             <p id="coverOwnerName" class="text-sm font-medium text-amber-200/90 tracking-wide">Your Name</p>
             <p class="text-[11px] text-amber-300/65 tracking-widest uppercase">Click to Open Book →</p>
@@ -401,82 +330,46 @@
       </div>
     </div>
 
-    <!-- OPEN BOOK VIEW -->
     <div id="openBookView" class="open-book hidden">
       <div class="bookmark-ribbon"></div>
-
-      <!-- Left/Right Edge Flip Buttons for Desktop -->
       <button onclick="prevSpread()" title="Previous Page (←)" aria-label="Previous Page"
-        class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-40 w-10 h-10 rounded-full toolbar-glass text-amber-200 items-center justify-center hover:scale-110 transition">
-        ‹
-      </button>
+        class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-40 w-10 h-10 rounded-full toolbar-glass text-amber-200 items-center justify-center hover:scale-110 transition">‹</button>
       <button onclick="nextSpread()" title="Next Page (→)" aria-label="Next Page"
-        class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-40 w-10 h-10 rounded-full toolbar-glass text-amber-200 items-center justify-center hover:scale-110 transition">
-        ›
-      </button>
+        class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-40 w-10 h-10 rounded-full toolbar-glass text-amber-200 items-center justify-center hover:scale-110 transition">›</button>
 
       <div id="bookPagesShell" class="book-pages-shell">
         <div class="book-spine-shadow"></div>
-        <!-- Left Edge Click Zone -->
         <div onclick="prevSpread()" class="edge-zone left-0" title="Previous Page"></div>
-        <!-- Right Edge Click Zone -->
         <div onclick="nextSpread()" class="edge-zone edge-zone-right right-0" title="Next Page"></div>
-
-        <!-- Left Page Container -->
         <section id="leftPageSlot" class="paper-page border-r border-stone-300/50"></section>
-
-        <!-- Right Page Container -->
         <section id="rightPageSlot" class="paper-page"></section>
       </div>
     </div>
-
   </main>
 
-  <!-- Bottom Floating Toolbar -->
   <nav id="bottomToolbar" class="w-full max-w-5xl toolbar-glass rounded-2xl px-2 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 z-30 mt-2">
     <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap">
-      <button onclick="openCover()" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-amber-100 hover:bg-white/10 transition" title="Book Cover">
-        📕 Cover
-      </button>
-      <button onclick="jumpToPage(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-amber-100 hover:bg-white/10 transition" title="Profile Page (Page 1)">
-        👤 Profile <span class="opacity-60">(P.1)</span>
-      </button>
-      <button onclick="jumpToPage(2)" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-amber-100 hover:bg-white/10 transition" title="Index / Table of Contents (Page 2)">
-        📑 Index <span class="opacity-60">(P.2)</span>
-      </button>
-      <button onclick="openDecorDrawer()" id="decorBtn" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-medium text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/25 transition">
-        🎨 Decor
-      </button>
-      <button onclick="triggerPhotoUpload()" id="photoBtn" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-medium text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/25 transition">
-        🖼️ +Photo
-      </button>
-      <button onclick="openInsertModal()" id="insertBtn" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-medium text-amber-100 hover:bg-white/10 transition">
-        ➕ Insert Page
-      </button>
+      <button onclick="openCover()" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-amber-100 hover:bg-white/10 transition">📕 Cover</button>
+      <button onclick="jumpToPage(1)" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-amber-100 hover:bg-white/10 transition">👤 Profile <span class="opacity-60">(P.1)</span></button>
+      <button onclick="jumpToPage(2)" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-amber-100 hover:bg-white/10 transition">📑 Index <span class="opacity-60">(P.2)</span></button>
+      <button onclick="openDecorDrawer()" id="decorBtn" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-medium text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/25 transition">🎨 Decor</button>
+      <button onclick="triggerPhotoUpload()" id="photoBtn" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-medium text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/25 transition">🖼️ +Photo</button>
+      <button onclick="openInsertModal()" id="insertBtn" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-medium text-amber-100 hover:bg-white/10 transition">➕ Insert Page</button>
     </div>
 
     <div class="flex items-center gap-1.5 sm:gap-2">
-      <button onclick="prevSpread()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-medium transition">
-        ← Prev
-      </button>
-      <span id="pageIndicator" class="text-[11px] sm:text-xs text-amber-200/85 font-medium min-w-[68px] text-center">
-        Cover
-      </span>
-      <button onclick="nextSpread()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-medium transition">
-        Next →
-      </button>
-      <button onclick="addNewEntryAtEnd()" class="px-3 py-1.5 rounded-xl btn-gold text-xs font-semibold shadow transition">
-        + New Page
-      </button>
+      <button onclick="prevSpread()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-medium transition">← Prev</button>
+      <span id="pageIndicator" class="text-[11px] sm:text-xs text-amber-200/85 font-medium min-w-[68px] text-center">Cover</span>
+      <button onclick="nextSpread()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-100 text-xs font-medium transition">Next →</button>
+      <button onclick="addNewEntryAtEnd()" class="px-3 py-1.5 rounded-xl btn-gold text-xs font-semibold shadow transition">+ New Page</button>
     </div>
   </nav>
 
-  <!-- Hidden File Inputs -->
   <input id="photoFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleEntryPhotos(event)" />
   <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" onchange="handleProfilePhoto(event)" />
   <input id="importJsonInput" type="file" accept="application/json" class="hidden" onchange="handleImportJson(event)" />
 
-  <!-- DECORATION CUSTOMIZER DRAWER -->
+  <!-- DECORATION DRAWER -->
   <div id="decorDrawer" class="fixed inset-0 z-50 hidden">
     <div onclick="toggleModal('decorDrawer', false)" class="absolute inset-0 bg-black/50 backdrop-blur-[2px]"></div>
     <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-[#241610] border-l border-amber-500/30 text-amber-50 shadow-2xl p-5 overflow-y-auto flex flex-col gap-5">
@@ -487,8 +380,6 @@
         </div>
         <button onclick="toggleModal('decorDrawer', false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">✕</button>
       </div>
-
-      <!-- Auto Mood Toggle -->
       <div class="flex items-center justify-between bg-white/5 rounded-xl p-3 border border-amber-500/20">
         <div>
           <p class="text-sm font-medium">Auto-Mood Decoration</p>
@@ -496,17 +387,13 @@
         </div>
         <label class="relative inline-flex items-center cursor-pointer">
           <input id="autoMoodToggle" type="checkbox" class="sr-only peer" onchange="updateActiveEntryDecor('autoMood', this.checked)" />
-          <div class="w-10 h-5 bg-stone-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
+          <div class="w-10 h-5 bg-stone-700 rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
         </label>
       </div>
-
-      <!-- Situation Theme Presets -->
       <div>
         <label class="text-xs uppercase tracking-wider text-amber-300/80 font-semibold block mb-2">Mood / Situation Theme</label>
         <div id="themePresetGrid" class="grid grid-cols-2 gap-2"></div>
       </div>
-
-      <!-- Paper Pattern -->
       <div>
         <label class="text-xs uppercase tracking-wider text-amber-300/80 font-semibold block mb-2">Paper Style</label>
         <div class="grid grid-cols-4 gap-2">
@@ -516,8 +403,6 @@
           <button onclick="updateActiveEntryDecor('paperStyle', 'grid')" class="py-2 rounded-lg text-xs bg-white/10 hover:bg-amber-500/25 border border-white/10">Grid</button>
         </div>
       </div>
-
-      <!-- Border Style -->
       <div>
         <label class="text-xs uppercase tracking-wider text-amber-300/80 font-semibold block mb-2">Border Decoration</label>
         <div class="grid grid-cols-4 gap-2">
@@ -527,8 +412,6 @@
           <button onclick="updateActiveEntryDecor('borderStyle', 'ornate')" class="py-2 rounded-lg text-xs bg-white/10 hover:bg-amber-500/25 border border-white/10">Ornate</button>
         </div>
       </div>
-
-      <!-- Font Family -->
       <div>
         <label class="text-xs uppercase tracking-wider text-amber-300/80 font-semibold block mb-2">Writing Font</label>
         <div class="grid grid-cols-2 gap-2">
@@ -538,23 +421,17 @@
           <button onclick="updateActiveEntryDecor('font', 'font-sans')" class="py-2 rounded-lg text-xs font-sans bg-white/10 hover:bg-amber-500/25 border border-white/10">Clean Modern</button>
         </div>
       </div>
-
-      <!-- Stickers Picker -->
       <div>
         <label class="text-xs uppercase tracking-wider text-amber-300/80 font-semibold block mb-2">Add Corner Sticker / Emoji</label>
         <div id="stickerPalette" class="flex flex-wrap gap-2"></div>
       </div>
-
-      <!-- Danger Zone -->
       <div class="pt-3 border-t border-white/10 mt-auto">
-        <button onclick="deleteActiveEntry()" class="w-full py-2.5 rounded-xl bg-red-900/50 hover:bg-red-800/70 border border-red-500/35 text-red-100 text-xs font-semibold transition">
-          🗑️ Delete This Page
-        </button>
+        <button onclick="deleteActiveEntry()" class="w-full py-2.5 rounded-xl bg-red-900/50 hover:bg-red-800/70 border border-red-500/35 text-red-100 text-xs font-semibold transition">🗑️ Delete This Page</button>
       </div>
     </div>
   </div>
 
-  <!-- INSERT PAGE MODAL -->
+  <!-- INSERT MODAL -->
   <div id="insertModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="toggleModal('insertModal', false)" class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
     <div class="relative w-full max-w-md bg-[#2b1a12] border border-amber-500/35 rounded-2xl p-5 text-amber-50 shadow-2xl space-y-4">
@@ -562,23 +439,21 @@
         <h3 class="font-display text-lg font-bold text-amber-200">Insert New Page</h3>
         <button onclick="toggleModal('insertModal', false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20">✕</button>
       </div>
-      <p class="text-xs text-amber-100/80 leading-relaxed">
-        Agar koi purani yaad ya dincharya chhoot gayi ho to aap beech me naya page jod sakte hain. Baaki saare pages ke number aur <b>Index (Page 2)</b> automatically update ho jayenge!
-      </p>
+      <p class="text-xs text-amber-100/80 leading-relaxed">Beech me naya page jodne par baaki pages ke number aur <b>Index (Page 2)</b> automatically update ho jayenge.</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
         <button onclick="insertPageRelative('before')" class="p-3 rounded-xl bg-white/10 hover:bg-amber-500/25 border border-amber-400/25 text-left transition">
           <div class="text-sm font-semibold text-amber-200">⬅ Insert Before</div>
-          <div class="text-[11px] text-amber-100/70 mt-0.5">Is page se pehle naya page jodein</div>
+          <div class="text-[11px] text-amber-100/70 mt-0.5">Is page se pehle</div>
         </button>
         <button onclick="insertPageRelative('after')" class="p-3 rounded-xl bg-white/10 hover:bg-amber-500/25 border border-amber-400/25 text-left transition">
           <div class="text-sm font-semibold text-amber-200">Insert After ➡</div>
-          <div class="text-[11px] text-amber-100/70 mt-0.5">Is page ke baad naya page jodein</div>
+          <div class="text-[11px] text-amber-100/70 mt-0.5">Is page ke baad</div>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- BACKUP / RESTORE MODAL -->
+  <!-- BACKUP MODAL -->
   <div id="backupModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="toggleModal('backupModal', false)" class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
     <div class="relative w-full max-w-md bg-[#2b1a12] border border-amber-500/35 rounded-2xl p-5 text-amber-50 shadow-2xl space-y-4">
@@ -586,80 +461,35 @@
         <h3 class="font-display text-lg font-bold text-amber-200">Backup & Restore</h3>
         <button onclick="toggleModal('backupModal', false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20">✕</button>
       </div>
-      <p class="text-xs text-amber-100/80 leading-relaxed">
-        Aapki poori diary (sabhi pages, profile aur photos) aapke browser ke <b>IndexedDB</b> me safe rehti hai. Extra safety ke liye aap JSON backup download kar sakte hain.
-      </p>
+      <p class="text-xs text-amber-100/80 leading-relaxed">Data browser ke <b>IndexedDB</b> me safe rehta hai. Extra safety ke liye JSON backup download karein.</p>
       <div class="space-y-2.5">
-        <button onclick="exportBackupJson()" class="w-full py-2.5 rounded-xl btn-gold text-sm font-semibold transition">
-          ⬇️ Export / Download Backup (.json)
-        </button>
-        <button onclick="document.getElementById('importJsonInput').click()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-400/30 text-amber-100 text-sm font-medium transition">
-          ⬆️ Import / Restore from Backup
-        </button>
+        <button onclick="exportBackupJson()" class="w-full py-2.5 rounded-xl btn-gold text-sm font-semibold transition">⬇️ Export / Download Backup (.json)</button>
+        <button onclick="document.getElementById('importJsonInput').click()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-400/30 text-amber-100 text-sm font-medium transition">⬆️ Import / Restore from Backup</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-amber-950/95 border border-amber-400/50 text-amber-100 text-xs font-medium shadow-xl"></div>
 
   <script>
-    /* ============================================================
-       1. THEMES, CATEGORIES & AUTO-MOOD DETECTION ENGINE
-    ============================================================ */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
     const THEMES = {
-      default: {
-        id: 'default', label: 'Classic Cream', icon: '🪶',
-        bg: '#fdf8ef', accent: '#b88a44', accentSoft: 'rgba(184,138,68,0.16)',
-        badgeBg: '#f3e7cf', badgeText: '#7a5219', corners: ['✦', '✦']
-      },
-      khushi: {
-        id: 'khushi', label: 'Khushi / Celebration', icon: '🎉',
-        bg: '#fff9e6', accent: '#d97706', accentSoft: 'rgba(217,119,6,0.16)',
-        badgeBg: '#fef3c7', badgeText: '#92400e', corners: ['✨', '🎉']
-      },
-      dukh: {
-        id: 'dukh', label: 'Dukh / Emotional', icon: '🌧️',
-        bg: '#f1f5f9', accent: '#475569', accentSoft: 'rgba(71,85,105,0.16)',
-        badgeBg: '#e2e8f0', badgeText: '#334155', corners: ['🌧️', '💭']
-      },
-      incident: {
-        id: 'incident', label: 'Durghatna / Alert', icon: '⚠️',
-        bg: '#fff1f2', accent: '#be123c', accentSoft: 'rgba(190,18,60,0.14)',
-        badgeBg: '#ffe4e6', badgeText: '#9f1239', corners: ['⚠️', '🩹']
-      },
-      ajeeb: {
-        id: 'ajeeb', label: 'Ajeeb / Mystery', icon: '🌀',
-        bg: '#f5f3ff', accent: '#6d28d9', accentSoft: 'rgba(109,40,217,0.14)',
-        badgeBg: '#ede9fe', badgeText: '#5b21b6', corners: ['🌀', '❓']
-      },
-      pyar: {
-        id: 'pyar', label: 'Pyar / Warmth', icon: '❤️',
-        bg: '#fff1f5', accent: '#e11d48', accentSoft: 'rgba(225,29,72,0.15)',
-        badgeBg: '#fce7f3', badgeText: '#9d174d', corners: ['🌸', '❤️']
-      },
-      travel: {
-        id: 'travel', label: 'Travel / Nature', icon: '🌿',
-        bg: '#f0fdf4', accent: '#15803d', accentSoft: 'rgba(21,128,61,0.15)',
-        badgeBg: '#dcfce7', badgeText: '#166534', corners: ['🌿', '🧭']
-      },
-      childhood: {
-        id: 'childhood', label: 'Bachpan / Nostalgia', icon: '🧸',
-        bg: '#faf3e6', accent: '#9a6b3e', accentSoft: 'rgba(154,107,62,0.18)',
-        badgeBg: '#f3e4cc', badgeText: '#6c4420', corners: ['📜', '🧸']
-      }
+      default: { id: 'default', label: 'Classic Cream', icon: '🪶', bg: '#fdf8ef', accent: '#b88a44', accentSoft: 'rgba(184,138,68,0.16)', badgeBg: '#f3e7cf', badgeText: '#7a5219', corners: ['✦', '✦'] },
+      khushi: { id: 'khushi', label: 'Khushi / Celebration', icon: '🎉', bg: '#fff9e6', accent: '#d97706', accentSoft: 'rgba(217,119,6,0.16)', badgeBg: '#fef3c7', badgeText: '#92400e', corners: ['✨', '🎉'] },
+      dukh: { id: 'dukh', label: 'Dukh / Emotional', icon: '🌧️', bg: '#f1f5f9', accent: '#475569', accentSoft: 'rgba(71,85,105,0.16)', badgeBg: '#e2e8f0', badgeText: '#334155', corners: ['🌧️', '💭'] },
+      incident: { id: 'incident', label: 'Durghatna / Alert', icon: '⚠️', bg: '#fff1f2', accent: '#be123c', accentSoft: 'rgba(190,18,60,0.14)', badgeBg: '#ffe4e6', badgeText: '#9f1239', corners: ['⚠️', '🩹'] },
+      ajeeb: { id: 'ajeeb', label: 'Ajeeb / Mystery', icon: '🌀', bg: '#f5f3ff', accent: '#6d28d9', accentSoft: 'rgba(109,40,217,0.14)', badgeBg: '#ede9fe', badgeText: '#5b21b6', corners: ['🌀', '❓'] },
+      pyar: { id: 'pyar', label: 'Pyar / Warmth', icon: '❤️', bg: '#fff1f5', accent: '#e11d48', accentSoft: 'rgba(225,29,72,0.15)', badgeBg: '#fce7f3', badgeText: '#9d174d', corners: ['🌸', '❤️'] },
+      travel: { id: 'travel', label: 'Travel / Nature', icon: '🌿', bg: '#f0fdf4', accent: '#15803d', accentSoft: 'rgba(21,128,61,0.15)', badgeBg: '#dcfce7', badgeText: '#166534', corners: ['🌿', '🧭'] },
+      childhood: { id: 'childhood', label: 'Bachpan / Nostalgia', icon: '🧸', bg: '#faf3e6', accent: '#9a6b3e', accentSoft: 'rgba(154,107,62,0.18)', badgeBg: '#f3e4cc', badgeText: '#6c4420', corners: ['📜', '🧸'] }
     };
 
-    const CATEGORIES = [
-      'Special Moment',
-      'Daily Routine',
-      'Yaadein',
-      'Khushi',
-      'Dukh',
-      'Ajeeb Ghatna',
-      'Durghatna'
-    ];
-
+    const CATEGORIES = ['Special Moment', 'Daily Routine', 'Yaadein', 'Khushi', 'Dukh', 'Ajeeb Ghatna', 'Durghatna'];
     const STICKERS = ['✨','❤️','🌸','🎉','🌧️','🌈','📸','🧸','⭐','🔥','☕','✈️','🎓','🏠','🎂','🙏','💫','🦋','🍀','🎶'];
 
     const MOOD_KEYWORDS = {
@@ -675,27 +505,15 @@
     function detectMoodFromText(text) {
       if (!text || text.trim().length < 3) return null;
       const lower = text.toLowerCase();
-      let bestTheme = null;
-      let bestScore = 0;
+      let bestTheme = null, bestScore = 0;
       for (const [themeId, words] of Object.entries(MOOD_KEYWORDS)) {
-        let score = 0;
-        for (const w of words) {
-          if (lower.includes(w)) score += 1;
-        }
-        if (score > bestScore) {
-          bestScore = score;
-          bestTheme = themeId;
-        }
+        const score = words.reduce((acc, w) => acc + (lower.includes(w) ? 1 : 0), 0);
+        if (score > bestScore) { bestScore = score; bestTheme = themeId; }
       }
       return bestTheme;
     }
 
-    /* ============================================================
-       2. INDEXEDDB STORAGE (OFFLINE-FIRST)
-    ============================================================ */
-    const DB_NAME = 'MeriJivanPustakDB';
-    const DB_VERSION = 1;
-    const STORE_NAME = 'journalState';
+    const DB_NAME = 'MeriJivanPustakDB', DB_VERSION = 1, STORE_NAME = 'journalState';
     let db = null;
 
     function openDatabase() {
@@ -703,9 +521,7 @@
         const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
           const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_NAME)) {
-            database.createObjectStore(STORE_NAME);
-          }
+          if (!database.objectStoreNames.contains(STORE_NAME)) database.createObjectStore(STORE_NAME);
         };
         req.onsuccess = (e) => { db = e.target.result; resolve(db); };
         req.onerror = () => reject(req.error);
@@ -738,9 +554,7 @@
     let saveTimer = null;
     function scheduleSave() {
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => {
-        saveStateToDB();
-      }, 350);
+      saveTimer = setTimeout(() => saveStateToDB(), 350);
     }
 
     function setSaveStatus(text) {
@@ -749,55 +563,22 @@
       el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${text === 'Saved' ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'}"></span> ${text}`;
     }
 
-    /* ============================================================
-       3. DEFAULT APP STATE
-    ============================================================ */
     function createDefaultState() {
       return {
         bookTitle: 'Meri Jivan Pustak',
         bookSubtitle: 'Janam Se Aaj Tak Aur Aage Ki Kahani',
         profile: {
-          photo: '',
-          fullName: 'Aapka Naam',
-          nickname: 'Nickname',
-          dob: '',
-          birthPlace: 'Ahmedabad, Gujarat',
-          bloodGroup: '',
+          photo: '', fullName: 'Aapka Naam', nickname: 'Nickname', dob: '',
+          birthPlace: 'Ahmedabad, Gujarat', bloodGroup: '',
           bio: 'Har din ek nayi kahani hai. Yeh meri zindagi ki kitaab hai — bachpan se aaj tak ki saari yaadein, khushiyan aur sabaq.',
           frameStyle: 'ornate'
         },
         entries: [
           {
-            id: 'entry_' + Date.now() + '_1',
-            isDated: false,
-            date: '',
-            eraLabel: 'Bachpan Ki Yaad',
-            title: 'Mera Pehla Kadam Aur Bachpan',
-            category: 'Yaadein',
-            content: 'Mujhe apne bachpan ki kuch pyari yaadein aaj bhi yaad hain. Exact date yaad nahi, isliye maine isse "Bachpan Ki Yaad" ke roop me likha hai.\n\nJab pehli baar school gaya tha aur baarish me doston ke saath khela tha, wo sabse khushi ka waqt tha.',
-            theme: 'childhood',
-            autoMood: true,
-            paperStyle: 'lined',
-            borderStyle: 'ornate',
-            font: 'font-hand',
-            stickers: ['🧸', '✨'],
-            photos: []
-          },
-          {
-            id: 'entry_' + Date.now() + '_2',
-            isDated: true,
-            date: new Date().toISOString().split('T')[0],
-            eraLabel: '',
-            title: 'Aaj Se Nayi Shuruaat',
-            category: 'Special Moment',
-            content: 'Aaj maine apni personal life journal "Meri Jivan Pustak" shuru ki hai. Yahan main apni roz ki dincharya, special moments, ajeeb ghatnayein aur photos ke saath apni poori zindagi likhunga.',
-            theme: 'khushi',
-            autoMood: true,
-            paperStyle: 'plain',
-            borderStyle: 'double',
-            font: 'font-hand',
-            stickers: ['🎉', '💫'],
-            photos: []
+            id: 'entry_' + Date.now() + '_1', isDated: false, date: '', eraLabel: 'Bachpan Ki Yaad',
+            title: 'Mera Pehla Kadam Aur Bachpan', category: 'Yaadein',
+            content: 'Mujhe apne bachpan ki kuch pyari yaadein aaj bhi yaad hain.',
+            theme: 'childhood', autoMood: true, paperStyle: 'lined', borderStyle: 'ornate', font: 'font-hand', stickers: ['🧸', '✨'], photos: []
           }
         ]
       };
@@ -805,19 +586,15 @@
 
     let state = createDefaultState();
     let isCoverOpen = true;
-    let currentSpread = 0; // Desktop: 0 = (P1,P2), 1 = (P3,P4)...
-    let mobilePageNum = 1; // Mobile: 1 = P1, 2 = P2, 3 = P3...
-    let activeEntryId = null; // Currently targeted entry for Decor/Photo/Insert
+    let currentSpread = 0;
+    let mobilePageNum = 1;
+    let activeEntryId = null;
     let indexSearch = '';
     let indexFilterCategory = 'ALL';
+    let lastViewportWidth = window.innerWidth;
 
-    function isMobileView() {
-      return window.innerWidth <= 860;
-    }
+    function isMobileView() { return window.innerWidth <= 860; }
 
-    /* ============================================================
-       4. NAVIGATION & RENDERING
-    ============================================================ */
     function openCover() {
       isCoverOpen = true;
       document.getElementById('coverView').classList.remove('hidden');
@@ -842,14 +619,9 @@
       isCoverOpen = false;
       document.getElementById('coverView').classList.add('hidden');
       document.getElementById('openBookView').classList.remove('hidden');
-      if (isMobileView()) {
-        mobilePageNum = clamped;
-      } else {
-        currentSpread = Math.floor((clamped - 1) / 2);
-      }
-      if (clamped >= 3) {
-        activeEntryId = state.entries[clamped - 3]?.id || null;
-      }
+      if (isMobileView()) mobilePageNum = clamped;
+      else currentSpread = Math.floor((clamped - 1) / 2);
+      if (clamped >= 3) activeEntryId = state.entries[clamped - 3]?.id || null;
       animateFlip('next');
       renderBook();
     }
@@ -858,39 +630,21 @@
       if (isCoverOpen) { openBookTo(0); return; }
       const totalPages = 2 + state.entries.length;
       if (isMobileView()) {
-        if (mobilePageNum < totalPages) {
-          mobilePageNum++;
-          animateFlip('next');
-          renderBook();
-        }
+        if (mobilePageNum < totalPages) { mobilePageNum++; animateFlip('next'); renderBook(); }
       } else {
         const maxSpread = Math.floor((totalPages - 1) / 2);
-        if (currentSpread < maxSpread) {
-          currentSpread++;
-          animateFlip('next');
-          renderBook();
-        }
+        if (currentSpread < maxSpread) { currentSpread++; animateFlip('next'); renderBook(); }
       }
     }
 
     function prevSpread() {
       if (isCoverOpen) return;
       if (isMobileView()) {
-        if (mobilePageNum > 1) {
-          mobilePageNum--;
-          animateFlip('prev');
-          renderBook();
-        } else {
-          openCover();
-        }
+        if (mobilePageNum > 1) { mobilePageNum--; animateFlip('prev'); renderBook(); }
+        else openCover();
       } else {
-        if (currentSpread > 0) {
-          currentSpread--;
-          animateFlip('prev');
-          renderBook();
-        } else {
-          openCover();
-        }
+        if (currentSpread > 0) { currentSpread--; animateFlip('prev'); renderBook(); }
+        else openCover();
       }
     }
 
@@ -909,11 +663,9 @@
       document.getElementById('coverSubtitle').textContent = state.bookSubtitle || 'Janam Se Aaj Tak Aur Aage Ki Kahani';
       document.getElementById('coverOwnerName').textContent = state.profile.fullName || 'Your Name';
       const emblem = document.getElementById('coverEmblem');
-      if (state.profile.photo) {
-        emblem.innerHTML = `<img src="${state.profile.photo}" alt="Profile" class="w-full h-full object-cover" />`;
-      } else {
-        emblem.textContent = '🪶';
-      }
+      emblem.innerHTML = state.profile.photo
+        ? `<img src="${state.profile.photo}" alt="Profile" class="w-full h-full object-cover" />`
+        : '🪶';
     }
 
     function updateToolbarButtons() {
@@ -933,34 +685,20 @@
         rightSlot.classList.add('hidden');
         renderSinglePage(leftSlot, mobilePageNum);
         document.getElementById('pageIndicator').textContent = `P.${mobilePageNum} / ${totalPages}`;
-        if (mobilePageNum >= 3) activeEntryId = state.entries[mobilePageNum - 3]?.id || null;
-        else activeEntryId = null;
+        activeEntryId = mobilePageNum >= 3 ? (state.entries[mobilePageNum - 3]?.id || null) : null;
       } else {
         rightSlot.classList.remove('hidden');
         const leftPageNum = currentSpread * 2 + 1;
         const rightPageNum = leftPageNum + 1;
         renderSinglePage(leftSlot, leftPageNum);
-        if (rightPageNum <= totalPages) {
-          renderSinglePage(rightSlot, rightPageNum);
-        } else {
-          renderBlankEndPage(rightSlot, rightPageNum);
-        }
-        const rangeText = rightPageNum <= totalPages ? `P.${leftPageNum}-${rightPageNum}` : `P.${leftPageNum}`;
-        document.getElementById('pageIndicator').textContent = `${rangeText} / ${totalPages}`;
-
-        // Set default active entry for toolbar actions
-        if (activeEntryId && (
-          state.entries[leftPageNum - 3]?.id === activeEntryId ||
-          state.entries[rightPageNum - 3]?.id === activeEntryId
-        )) {
-          // keep current active
-        } else if (rightPageNum >= 3 && state.entries[rightPageNum - 3]) {
-          activeEntryId = state.entries[rightPageNum - 3].id;
-        } else if (leftPageNum >= 3 && state.entries[leftPageNum - 3]) {
-          activeEntryId = state.entries[leftPageNum - 3].id;
-        } else {
-          activeEntryId = null;
-        }
+        if (rightPageNum <= totalPages) renderSinglePage(rightSlot, rightPageNum);
+        else renderBlankEndPage(rightSlot, rightPageNum);
+        document.getElementById('pageIndicator').textContent = `${rightPageNum <= totalPages ? `P.${leftPageNum}-${rightPageNum}` : `P.${leftPageNum}`} / ${totalPages}`;
+        if (activeEntryId && (state.entries[leftPageNum - 3]?.id === activeEntryId || state.entries[rightPageNum - 3]?.id === activeEntryId)) {
+          // keep
+        } else if (rightPageNum >= 3 && state.entries[rightPageNum - 3]) activeEntryId = state.entries[rightPageNum - 3].id;
+        else if (leftPageNum >= 3 && state.entries[leftPageNum - 3]) activeEntryId = state.entries[leftPageNum - 3].id;
+        else activeEntryId = null;
       }
       updateToolbarButtons();
     }
@@ -970,21 +708,15 @@
       container.style.removeProperty('--page-bg');
       container.style.removeProperty('--accent-color');
       container.style.removeProperty('--accent-soft');
-
-      if (pageNum === 1) {
-        renderProfilePage(container);
-      } else if (pageNum === 2) {
-        renderIndexPage(container);
-      } else {
+      if (pageNum === 1) renderProfilePage(container);
+      else if (pageNum === 2) renderIndexPage(container);
+      else {
         const entry = state.entries[pageNum - 3];
         if (entry) renderEntryPage(container, entry, pageNum);
         else renderBlankEndPage(container, pageNum);
       }
     }
 
-    /* ============================================================
-       5. PAGE 1 — CUSTOMIZABLE PROFILE PAGE
-    ============================================================ */
     function renderProfilePage(container) {
       const p = state.profile;
       container.style.setProperty('--page-bg', '#fcf6ea');
@@ -997,36 +729,22 @@
             <span class="text-[11px] uppercase tracking-[0.2em] text-amber-800/80 font-semibold">✦ Owner Profile ✦</span>
             <span class="text-[11px] text-stone-500 font-serif">Page 1</span>
           </div>
-
-          <!-- Profile Photo & Book Title -->
           <div class="flex flex-col sm:flex-row items-center gap-4 pt-1">
-            <div class="relative group shrink-0">
+            <div class="relative shrink-0">
               <div onclick="document.getElementById('profilePhotoInput').click()"
                 class="w-24 h-24 rounded-full border-4 border-amber-600/35 bg-amber-100/70 shadow-md overflow-hidden flex items-center justify-center cursor-pointer">
-                ${p.photo
-                  ? `<img src="${p.photo}" class="w-full h-full object-cover" alt="Profile Photo" />`
-                  : `<span class="text-3xl">👤</span>`}
+                ${p.photo ? `<img src="${p.photo}" class="w-full h-full object-cover" alt="Profile Photo" />` : `<span class="text-3xl">👤</span>`}
               </div>
-              <button onclick="document.getElementById('profilePhotoInput').click()"
-                class="absolute bottom-0 right-0 w-7 h-7 rounded-full btn-gold text-xs flex items-center justify-center shadow" title="Upload Photo">
-                📷
-              </button>
+              <button onclick="document.getElementById('profilePhotoInput').click()" class="absolute bottom-0 right-0 w-7 h-7 rounded-full btn-gold text-xs flex items-center justify-center shadow">📷</button>
             </div>
-
             <div class="flex-1 w-full space-y-1.5 text-center sm:text-left">
-              <label class="text-[10px] uppercase tracking-wider text-amber-800/70 font-semibold block">Book Title (Kitaab Ka Naam)</label>
-              <input value="${escapeAttr(state.bookTitle)}"
-                oninput="state.bookTitle=this.value; syncCoverInfo(); scheduleSave();"
-                class="w-full bg-amber-50/70 border border-amber-800/15 rounded-lg px-2.5 py-1.5 font-display font-bold text-lg text-stone-800 focus:outline-none focus:border-amber-600"
-                placeholder="Meri Jivan Pustak" />
-              <input value="${escapeAttr(state.bookSubtitle)}"
-                oninput="state.bookSubtitle=this.value; syncCoverInfo(); scheduleSave();"
-                class="w-full bg-transparent border-b border-dashed border-amber-800/20 px-1 py-0.5 text-xs italic text-stone-600 focus:outline-none"
-                placeholder="Subtitle..." />
+              <label class="text-[10px] uppercase tracking-wider text-amber-800/70 font-semibold block">Book Title</label>
+              <input value="${escapeAttr(state.bookTitle)}" oninput="state.bookTitle=this.value; syncCoverInfo(); scheduleSave();"
+                class="w-full bg-amber-50/70 border border-amber-800/15 rounded-lg px-2.5 py-1.5 font-display font-bold text-lg text-stone-800 focus:outline-none focus:border-amber-600" />
+              <input value="${escapeAttr(state.bookSubtitle)}" oninput="state.bookSubtitle=this.value; syncCoverInfo(); scheduleSave();"
+                class="w-full bg-transparent border-b border-dashed border-amber-800/20 px-1 py-0.5 text-xs italic text-stone-600 focus:outline-none" />
             </div>
           </div>
-
-          <!-- Personal Details Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs mt-1">
             <div>
               <label class="text-[10px] uppercase tracking-wider text-stone-500 font-semibold">Full Name</label>
@@ -1040,13 +758,14 @@
             </div>
             <div>
               <label class="text-[10px] uppercase tracking-wider text-stone-500 font-semibold">Date of Birth</label>
-              <input type="date" value="${escapeAttr(p.dob)}" oninput="state.profile.dob=this.value; scheduleSave();"
+              <input type="date" value="${escapeAttr(p.dob)}"
+                onchange="state.profile.dob=this.value; saveStateToDB();"
+                oninput="state.profile.dob=this.value; scheduleSave();"
                 class="w-full mt-0.5 bg-white/60 border border-stone-300/60 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-600" />
             </div>
             <div>
               <label class="text-[10px] uppercase tracking-wider text-stone-500 font-semibold">Blood Group</label>
-              <input value="${escapeAttr(p.bloodGroup)}" oninput="state.profile.bloodGroup=this.value; scheduleSave();"
-                placeholder="e.g. O+"
+              <input value="${escapeAttr(p.bloodGroup)}" oninput="state.profile.bloodGroup=this.value; scheduleSave();" placeholder="e.g. O+"
                 class="w-full mt-0.5 bg-white/60 border border-stone-300/60 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-600" />
             </div>
             <div class="sm:col-span-2">
@@ -1055,24 +774,17 @@
                 class="w-full mt-0.5 bg-white/60 border border-stone-300/60 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-600" />
             </div>
           </div>
-
-          <!-- Life Motto / Bio -->
           <div class="flex-1 flex flex-col mt-1">
             <label class="text-[10px] uppercase tracking-wider text-stone-500 font-semibold mb-1">My Bio / Life Motto</label>
             <textarea oninput="state.profile.bio=this.value; scheduleSave();"
-              class="w-full flex-1 min-h-[84px] bg-white/55 border border-stone-300/60 rounded-xl p-2.5 font-hand text-[15px] leading-relaxed text-stone-700 resize-none focus:outline-none focus:border-amber-600"
-              placeholder="Apne baare me kuch khaas likhein...">${escapeHtml(p.bio)}</textarea>
+              class="w-full flex-1 min-h-[84px] bg-white/55 border border-stone-300/60 rounded-xl p-2.5 font-hand text-[15px] leading-relaxed text-stone-700 resize-none focus:outline-none focus:border-amber-600">${escapeHtml(p.bio)}</textarea>
           </div>
-
-          <!-- Profile Frame Selector -->
           <div class="flex items-center justify-between pt-1 border-t border-amber-900/10 text-[11px]">
             <span class="text-stone-500 font-medium">Frame Decor:</span>
             <div class="flex gap-1.5">
               ${['ornate','double','dashed','minimal'].map(st => `
                 <button onclick="state.profile.frameStyle='${st}'; renderBook(); scheduleSave();"
-                  class="px-2 py-0.5 rounded capitalize ${p.frameStyle === st ? 'bg-amber-700 text-white' : 'bg-stone-200/70 text-stone-700 hover:bg-stone-300/70'}">
-                  ${st}
-                </button>
+                  class="px-2 py-0.5 rounded capitalize ${p.frameStyle === st ? 'bg-amber-700 text-white' : 'bg-stone-200/70 text-stone-700 hover:bg-stone-300/70'}">${st}</button>
               `).join('')}
             </div>
           </div>
@@ -1080,9 +792,6 @@
       `;
     }
 
-    /* ============================================================
-       6. PAGE 2 — SMART AUTO-UPDATING INDEX
-    ============================================================ */
     function renderIndexPage(container) {
       container.style.setProperty('--page-bg', '#fbf5e9');
       container.style.setProperty('--accent-color', '#9f7640');
@@ -1093,38 +802,25 @@
         .filter(({ entry }) => {
           const matchesCat = indexFilterCategory === 'ALL' || entry.category === indexFilterCategory;
           const q = indexSearch.trim().toLowerCase();
-          const matchesQ = !q ||
-            (entry.title || '').toLowerCase().includes(q) ||
-            (entry.content || '').toLowerCase().includes(q) ||
-            (entry.date || '').toLowerCase().includes(q) ||
-            (entry.eraLabel || '').toLowerCase().includes(q);
-          return matchesCat && matchesQ;
+          return matchesCat && (!q || (entry.title || '').toLowerCase().includes(q) || (entry.content || '').toLowerCase().includes(q) || (entry.date || '').toLowerCase().includes(q) || (entry.eraLabel || '').toLowerCase().includes(q));
         });
 
       const rowsHtml = filtered.length === 0
-        ? `<div class="text-center py-8 text-xs text-stone-500 italic">Koi entry nahi mili. Naya page jodne ke liye "+ New Page" dabayein.</div>`
+        ? `<div class="text-center py-8 text-xs text-stone-500 italic">Koi entry nahi mili.</div>`
         : filtered.map(({ entry, pageNum }) => {
             const theme = THEMES[entry.theme] || THEMES.default;
-            const dateLabel = entry.isDated && entry.date
-              ? formatDisplayDate(entry.date)
-              : (entry.eraLabel || 'Bina Date Ki Yaad');
+            const dateLabel = entry.isDated && entry.date ? formatDisplayDate(entry.date) : (entry.eraLabel || 'Bina Date Ki Yaad');
             return `
-              <button onclick="jumpToPage(${pageNum})"
-                class="w-full text-left group flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-amber-900/5 border-b border-dotted border-amber-900/20 transition">
+              <button onclick="jumpToPage(${pageNum})" class="w-full text-left group flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-amber-900/5 border-b border-dotted border-amber-900/20 transition">
                 <span class="text-base shrink-0">${theme.icon}</span>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="font-medium text-sm text-stone-800 group-hover:text-amber-900 truncate">${escapeHtml(entry.title || 'Untitled Memory')}</span>
-                    <span class="text-[10px] px-1.5 py-0.5 rounded-full font-medium shrink-0"
-                      style="background:${theme.badgeBg}; color:${theme.badgeText};">
-                      ${escapeHtml(entry.category || 'Yaadein')}
-                    </span>
+                    <span class="font-medium text-sm text-stone-800 truncate">${escapeHtml(entry.title || 'Untitled Memory')}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded-full font-medium" style="background:${theme.badgeBg}; color:${theme.badgeText};">${escapeHtml(entry.category || 'Yaadein')}</span>
                   </div>
                   <div class="text-[11px] text-stone-500 mt-0.5">${escapeHtml(dateLabel)}</div>
                 </div>
-                <span class="text-xs font-serif font-bold text-amber-900/80 bg-amber-100/80 px-2 py-0.5 rounded-md shrink-0">
-                  P.${pageNum}
-                </span>
+                <span class="text-xs font-serif font-bold text-amber-900/80 bg-amber-100/80 px-2 py-0.5 rounded-md shrink-0">P.${pageNum}</span>
               </button>
             `;
           }).join('');
@@ -1134,129 +830,69 @@
           <div class="flex items-center justify-between border-b border-amber-900/15 pb-2">
             <div>
               <h2 class="font-display font-bold text-lg text-stone-800 leading-tight">📑 Index (Anukramanika)</h2>
-              <p class="text-[10px] text-stone-500">Auto-updating table of contents • ${state.entries.length} entries</p>
+              <p class="text-[10px] text-stone-500">${state.entries.length} entries</p>
             </div>
             <span class="text-[11px] text-stone-500 font-serif">Page 2</span>
           </div>
-
-          <!-- Search & Filter -->
           <div class="flex gap-2">
             <input value="${escapeAttr(indexSearch)}"
-              oninput="indexSearch=this.value; renderBook();"
-              placeholder="Search memory, date..."
+              onchange="indexSearch=this.value; renderBook();"
+              onkeydown="if(event.key==='Enter'){indexSearch=this.value; renderBook();}"
+              placeholder="Search & Enter..."
               class="flex-1 bg-white/70 border border-stone-300/70 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-amber-600" />
-            <select onchange="indexFilterCategory=this.value; renderBook();"
-              class="bg-white/70 border border-stone-300/70 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:border-amber-600 max-w-[130px]">
+            <select onchange="indexFilterCategory=this.value; renderBook();" class="bg-white/70 border border-stone-300/70 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:border-amber-600 max-w-[130px]">
               <option value="ALL" ${indexFilterCategory === 'ALL' ? 'selected' : ''}>All Types</option>
               ${CATEGORIES.map(c => `<option value="${c}" ${indexFilterCategory === c ? 'selected' : ''}>${c}</option>`).join('')}
             </select>
           </div>
-
-          <!-- Entries List -->
-          <div class="flex-1 overflow-y-auto pr-1 space-y-0.5">
-            ${rowsHtml}
-          </div>
-
-          <div class="pt-2 border-t border-amber-900/10 flex items-center justify-between text-[11px]">
-            <span class="text-stone-500 italic">Click any row to flip directly</span>
-            <button onclick="addNewEntryAtEnd()" class="text-amber-800 hover:text-amber-950 font-semibold">+ Add Entry</button>
-          </div>
+          <div class="flex-1 overflow-y-auto pr-1 space-y-0.5">${rowsHtml}</div>
         </div>
       `;
     }
 
-    /* ============================================================
-       7. DIARY ENTRY PAGE (DYNAMIC DECOR + PHOTOS + EDITOR)
-    ============================================================ */
     function renderEntryPage(container, entry, pageNum) {
       const theme = THEMES[entry.theme] || THEMES.default;
       container.style.setProperty('--page-bg', theme.bg);
       container.style.setProperty('--accent-color', theme.accent);
       container.style.setProperty('--accent-soft', theme.accentSoft);
-      if (entry.paperStyle && entry.paperStyle !== 'plain') {
-        container.classList.add(`paper-${entry.paperStyle}`);
-      }
+      if (entry.paperStyle && entry.paperStyle !== 'plain') container.classList.add(`paper-${entry.paperStyle}`);
 
-      const borderClass = `decor-${entry.borderStyle || 'ornate'}`;
-      const stickersHtml = (entry.stickers || []).map((st, sIdx) => `
-        <button onclick="removeSticker('${entry.id}', ${sIdx})" title="Click to remove sticker"
-          class="text-lg hover:scale-125 transition select-none">${st}</button>
-      `).join('');
-
+      const stickersHtml = (entry.stickers || []).map((st, sIdx) => `<button onclick="removeSticker('${entry.id}', ${sIdx})" class="text-lg hover:scale-125 transition select-none">${st}</button>`).join('');
       const photosHtml = (entry.photos || []).map((ph, pIdx) => `
         <div class="photo-card w-full sm:w-[47%]" style="transform: rotate(${pIdx % 2 === 0 ? -1.4 : 1.4}deg);">
           <div class="photo-tape"></div>
-          <button onclick="removePhoto('${entry.id}', ${pIdx})" title="Delete photo"
-            class="absolute top-1 right-1 z-10 w-6 h-6 rounded-full bg-black/60 text-white text-[10px] hover:bg-red-700 flex items-center justify-center">✕</button>
+          <button onclick="removePhoto('${entry.id}', ${pIdx})" class="absolute top-1 right-1 z-10 w-6 h-6 rounded-full bg-black/60 text-white text-[10px] hover:bg-red-700 flex items-center justify-center">✕</button>
           <img src="${ph.data}" alt="Memory photo" class="w-full h-32 object-cover rounded-[2px]" />
-          <input value="${escapeAttr(ph.caption || '')}"
-            oninput="updatePhotoCaption('${entry.id}', ${pIdx}, this.value)"
-            placeholder="Write a caption..."
-            class="w-full mt-1.5 text-center font-hand text-xs text-stone-700 bg-transparent border-b border-transparent focus:border-amber-500/50 focus:outline-none" />
+          <input value="${escapeAttr(ph.caption || '')}" oninput="updatePhotoCaption('${entry.id}', ${pIdx}, this.value)" placeholder="Write a caption..." class="w-full mt-1.5 text-center font-hand text-xs text-stone-700 bg-transparent border-b border-transparent focus:border-amber-500/50 focus:outline-none" />
         </div>
       `).join('');
 
       container.innerHTML = `
-        <div onclick="setActiveEntry('${entry.id}')" class="decor-frame ${borderClass} gap-2.5">
-          <!-- Header: Date/Era + Category + Page Number -->
+        <div onclick="setActiveEntry('${entry.id}')" class="decor-frame decor-${entry.borderStyle || 'ornate'} gap-2.5">
           <div class="flex items-start justify-between gap-2 border-b pb-2" style="border-color:${theme.accentSoft}">
             <div class="flex flex-wrap items-center gap-1.5">
-              <button onclick="toggleEntryDated('${entry.id}')" title="Switch between Date & Undated/Childhood memory"
-                class="text-[10px] px-2 py-0.5 rounded-full font-medium border transition"
-                style="border-color:${theme.accentSoft}; background:rgba(255,255,255,0.65); color:${theme.badgeText};">
+              <button onclick="toggleEntryDated('${entry.id}')" class="text-[10px] px-2 py-0.5 rounded-full font-medium border transition" style="border-color:${theme.accentSoft}; background:rgba(255,255,255,0.65); color:${theme.badgeText};">
                 ${entry.isDated ? '📅 Dated' : '🧸 Bina Date'}
               </button>
-
               ${entry.isDated
-                ? `<input type="date" value="${escapeAttr(entry.date || '')}"
-                    oninput="updateEntryField('${entry.id}', 'date', this.value)"
-                    class="text-[11px] bg-white/70 border border-stone-300/60 rounded-md px-1.5 py-0.5 focus:outline-none" />`
-                : `<input value="${escapeAttr(entry.eraLabel || '')}"
-                    oninput="updateEntryField('${entry.id}', 'eraLabel', this.value)"
-                    placeholder="e.g. Bachpan Ki Yaad"
-                    class="text-[11px] bg-white/70 border border-stone-300/60 rounded-md px-2 py-0.5 w-36 focus:outline-none" />`
+                ? `<input type="date" value="${escapeAttr(entry.date || '')}" onchange="updateEntryField('${entry.id}', 'date', this.value)" class="text-[11px] bg-white/70 border border-stone-300/60 rounded-md px-1.5 py-0.5 focus:outline-none" />`
+                : `<input value="${escapeAttr(entry.eraLabel || '')}" oninput="updateEntryField('${entry.id}', 'eraLabel', this.value)" placeholder="e.g. Bachpan Ki Yaad" class="text-[11px] bg-white/70 border border-stone-300/60 rounded-md px-2 py-0.5 w-36 focus:outline-none" />`
               }
-
-              <select onchange="updateEntryField('${entry.id}', 'category', this.value)"
-                class="text-[11px] rounded-full px-2 py-0.5 font-medium focus:outline-none cursor-pointer"
-                style="background:${theme.badgeBg}; color:${theme.badgeText};">
+              <select onchange="updateEntryField('${entry.id}', 'category', this.value)" class="text-[11px] rounded-full px-2 py-0.5 font-medium focus:outline-none cursor-pointer" style="background:${theme.badgeBg}; color:${theme.badgeText};">
                 ${CATEGORIES.map(c => `<option value="${c}" ${entry.category === c ? 'selected' : ''}>${c}</option>`).join('')}
               </select>
             </div>
-
             <div class="flex items-center gap-1.5 shrink-0">
-              <span class="text-sm" title="${theme.label}">${theme.icon}</span>
+              <span class="text-sm">${theme.icon}</span>
               <span class="text-[11px] font-serif font-bold text-stone-600">P.${pageNum}</span>
             </div>
           </div>
-
-          <!-- Entry Title -->
-          <input value="${escapeAttr(entry.title || '')}"
-            oninput="updateEntryField('${entry.id}', 'title', this.value); handleLiveMood('${entry.id}');"
-            placeholder="Aaj ka heading / memory title..."
-            class="w-full bg-transparent font-display font-bold text-xl text-stone-800 placeholder-stone-400/80 focus:outline-none border-b border-transparent focus:border-amber-600/30 pb-0.5" />
-
-          <!-- Stickers Row -->
+          <input value="${escapeAttr(entry.title || '')}" oninput="updateEntryField('${entry.id}', 'title', this.value); handleLiveMood('${entry.id}');" placeholder="Aaj ka heading / memory title..." class="w-full bg-transparent font-display font-bold text-xl text-stone-800 placeholder-stone-400/80 focus:outline-none border-b border-transparent focus:border-amber-600/30 pb-0.5" />
           ${entry.stickers && entry.stickers.length > 0 ? `<div class="flex flex-wrap items-center gap-1.5">${stickersHtml}</div>` : ''}
-
-          <!-- Writing Editor -->
-          <textarea
-            data-entry-id="${entry.id}"
-            oninput="updateEntryContent('${entry.id}', this.value)"
-            onfocus="setActiveEntry('${entry.id}')"
-            placeholder="Yahan apni dincharya, yaad ya kissa likhein... (Hint: khushi, dukh, birthday, accident, ajeeb, pyar, barish likhte hi page decoration apne aap badal jayega!)"
-            class="journal-editor flex-1 ${entry.font || 'font-hand'} text-[16px]">${escapeHtml(entry.content || '')}</textarea>
-
-          <!-- Photos Gallery -->
+          <textarea data-entry-id="${entry.id}" oninput="updateEntryContent('${entry.id}', this.value)" onfocus="setActiveEntry('${entry.id}')" placeholder="Yahan apni dincharya ya yaad likhein..." class="journal-editor flex-1 ${entry.font || 'font-hand'} text-[16px]">${escapeHtml(entry.content || '')}</textarea>
           ${photosHtml ? `<div class="flex flex-wrap gap-3 pt-2 justify-center">${photosHtml}</div>` : ''}
-
-          <!-- Page Footer Actions -->
           <div class="flex items-center justify-between pt-2 border-t text-[11px] text-stone-500" style="border-color:${theme.accentSoft}">
-            <span class="flex items-center gap-1">
-              <span>${theme.corners[0]}</span>
-              <span class="font-medium" style="color:${theme.badgeText}">${theme.label}</span>
-              ${entry.autoMood ? `<span class="opacity-65">• Auto</span>` : ''}
-            </span>
+            <span class="flex items-center gap-1"><span>${theme.corners[0]}</span><span class="font-medium" style="color:${theme.badgeText}">${theme.label}</span></span>
             <div class="flex items-center gap-2">
               <button onclick="setActiveEntry('${entry.id}'); triggerPhotoUpload();" class="hover:text-amber-800 font-medium">🖼️ Photo</button>
               <button onclick="setActiveEntry('${entry.id}'); openDecorDrawer();" class="hover:text-amber-800 font-medium">🎨 Decor</button>
@@ -1269,53 +905,20 @@
 
     function renderBlankEndPage(container, pageNum) {
       container.style.setProperty('--page-bg', '#fdf8ef');
-      container.innerHTML = `
-        <div class="decor-frame decor-minimal items-center justify-center text-center gap-3">
-          <div class="text-4xl opacity-40">🪶</div>
-          <h3 class="font-display text-lg text-stone-600">Nayi Kahani Likhein</h3>
-          <p class="text-xs text-stone-500 max-w-xs">Aapki kitaab ka yeh agla panna khaali hai. Nayi yaad ya dincharya jodne ke liye neeche click karein.</p>
-          <button onclick="addNewEntryAtEnd()" class="mt-2 px-4 py-2 rounded-xl btn-gold text-xs font-semibold shadow">
-            + Start Page ${pageNum}
-          </button>
-        </div>
-      `;
+      container.innerHTML = `<div class="decor-frame decor-minimal items-center justify-center text-center gap-3"><div class="text-4xl opacity-40">🪶</div><h3 class="font-display text-lg text-stone-600">Nayi Kahani Likhein</h3><button onclick="addNewEntryAtEnd()" class="mt-2 px-4 py-2 rounded-xl btn-gold text-xs font-semibold shadow">+ Start Page ${pageNum}</button></div>`;
     }
 
-    /* ============================================================
-       8. ENTRY CRUD, INSERTION & AUTO-RENUMBERING
-    ============================================================ */
-    function setActiveEntry(id) {
-      activeEntryId = id;
-      updateToolbarButtons();
-    }
-
-    function getEntryById(id) {
-      return state.entries.find(e => e.id === id);
-    }
-
-    function updateEntryField(id, field, value) {
-      const entry = getEntryById(id);
-      if (!entry) return;
-      entry[field] = value;
-      scheduleSave();
-    }
-
-    function updateEntryContent(id, value) {
-      const entry = getEntryById(id);
-      if (!entry) return;
-      entry.content = value;
-      handleLiveMood(id);
-      scheduleSave();
-    }
+    function setActiveEntry(id) { activeEntryId = id; updateToolbarButtons(); }
+    function getEntryById(id) { return state.entries.find(e => e.id === id); }
+    function updateEntryField(id, field, value) { const e = getEntryById(id); if (e) { e[field] = value; scheduleSave(); } }
+    function updateEntryContent(id, value) { const e = getEntryById(id); if (e) { e.content = value; handleLiveMood(id); scheduleSave(); } }
 
     function handleLiveMood(id) {
       const entry = getEntryById(id);
       if (!entry || !entry.autoMood) return;
-      const combined = `${entry.title || ''} ${entry.content || ''}`;
-      const detected = detectMoodFromText(combined);
+      const detected = detectMoodFromText(`${entry.title || ''} ${entry.content || ''}`);
       if (detected && detected !== entry.theme) {
         entry.theme = detected;
-        // Softly update CSS vars without losing textarea focus
         const ta = document.querySelector(`textarea[data-entry-id="${id}"]`);
         const pageEl = ta ? ta.closest('.paper-page') : null;
         if (pageEl) {
@@ -1324,292 +927,50 @@
           pageEl.style.setProperty('--accent-color', t.accent);
           pageEl.style.setProperty('--accent-soft', t.accentSoft);
         }
+        scheduleSave();
         showToast(`✨ Decor changed to: ${THEMES[detected].label}`);
       }
     }
 
-    function toggleEntryDated(id) {
-      const entry = getEntryById(id);
-      if (!entry) return;
-      entry.isDated = !entry.isDated;
-      if (entry.isDated && !entry.date) {
-        entry.date = new Date().toISOString().split('T')[0];
-      }
-      renderBook();
-      scheduleSave();
-    }
+    function toggleEntryDated(id) { const e = getEntryById(id); if (!e) return; e.isDated = !e.isDated; if (e.isDated && !e.date) e.date = new Date().toISOString().split('T')[0]; renderBook(); scheduleSave(); }
+    function createBlankEntry() { return { id: 'entry_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), isDated: true, date: new Date().toISOString().split('T')[0], eraLabel: 'Bina Date Ki Yaad', title: '', category: 'Daily Routine', content: '', theme: 'default', autoMood: true, paperStyle: 'lined', borderStyle: 'ornate', font: 'font-hand', stickers: [], photos: [] }; }
+    function addNewEntryAtEnd() { const entry = createBlankEntry(); state.entries.push(entry); activeEntryId = entry.id; saveStateToDB(); jumpToPage(2 + state.entries.length); }
+    function openInsertModal() { if (!activeEntryId) return showToast('Pehle kisi diary page ko open karein.'); toggleModal('insertModal', true); }
+    function insertPageRelative(position) { toggleModal('insertModal', false); const idx = state.entries.findIndex(e => e.id === activeEntryId); if (idx === -1) return; const newEntry = createBlankEntry(); const insertAt = position === 'before' ? idx : idx + 1; state.entries.splice(insertAt, 0, newEntry); activeEntryId = newEntry.id; saveStateToDB(); jumpToPage(insertAt + 3); }
+    function deleteActiveEntry() { if (!activeEntryId) return; const idx = state.entries.findIndex(e => e.id === activeEntryId); if (idx === -1) return; state.entries.splice(idx, 1); activeEntryId = state.entries[Math.max(0, idx - 1)]?.id || null; toggleModal('decorDrawer', false); saveStateToDB(); renderBook(); }
 
-    function createBlankEntry() {
-      return {
-        id: 'entry_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        isDated: true,
-        date: new Date().toISOString().split('T')[0],
-        eraLabel: 'Bina Date Ki Yaad',
-        title: '',
-        category: 'Daily Routine',
-        content: '',
-        theme: 'default',
-        autoMood: true,
-        paperStyle: 'lined',
-        borderStyle: 'ornate',
-        font: 'font-hand',
-        stickers: [],
-        photos: []
-      };
-    }
-
-    function addNewEntryAtEnd() {
-      const entry = createBlankEntry();
-      state.entries.push(entry);
-      activeEntryId = entry.id;
-      const newPageNum = 2 + state.entries.length;
-      saveStateToDB();
-      jumpToPage(newPageNum);
-      showToast(`Added Page ${newPageNum} & updated Index!`);
-    }
-
-    function openInsertModal() {
-      if (!activeEntryId) return showToast('Pehle kisi diary page ko open karein.');
-      toggleModal('insertModal', true);
-    }
-
-    function insertPageRelative(position) {
-      toggleModal('insertModal', false);
-      const idx = state.entries.findIndex(e => e.id === activeEntryId);
-      if (idx === -1) return;
-      const newEntry = createBlankEntry();
-      const insertAt = position === 'before' ? idx : idx + 1;
-      state.entries.splice(insertAt, 0, newEntry);
-      activeEntryId = newEntry.id;
-      const newPageNum = insertAt + 3;
-      saveStateToDB();
-      jumpToPage(newPageNum);
-      showToast(`Inserted Page ${newPageNum}! All pages renumbered.`);
-    }
-
-    function deleteActiveEntry() {
-      if (!activeEntryId) return;
-      const idx = state.entries.findIndex(e => e.id === activeEntryId);
-      if (idx === -1) return;
-      state.entries.splice(idx, 1);
-      activeEntryId = state.entries[Math.max(0, idx - 1)]?.id || null;
-      toggleModal('decorDrawer', false);
-      saveStateToDB();
-      renderBook();
-      showToast('Page deleted & Index renumbered.');
-    }
-
-    /* ============================================================
-       9. DECOR CUSTOMIZER DRAWER
-    ============================================================ */
     function openDecorDrawer() {
       if (!activeEntryId) return showToast('Kisi diary page par jayein decor badalne ke liye.');
       const idx = state.entries.findIndex(e => e.id === activeEntryId);
       const entry = state.entries[idx];
       if (!entry) return;
-
-      document.getElementById('decorTargetLabel').textContent = `Editing Page ${idx + 3} — ${entry.title || 'Untitled'}`;
+      document.getElementById('decorTargetLabel').textContent = `Editing Page ${idx + 3}`;
       document.getElementById('autoMoodToggle').checked = Boolean(entry.autoMood);
-
-      const grid = document.getElementById('themePresetGrid');
-      grid.innerHTML = Object.values(THEMES).map(t => `
-        <button onclick="updateActiveEntryDecor('theme', '${t.id}')"
-          class="flex items-center gap-2 p-2 rounded-xl border text-left text-xs transition ${entry.theme === t.id ? 'border-amber-400 bg-amber-500/20' : 'border-white/10 bg-white/5 hover:bg-white/10'}">
-          <span class="text-base">${t.icon}</span>
-          <span class="truncate">${t.label}</span>
-        </button>
-      `).join('');
-
-      const sp = document.getElementById('stickerPalette');
-      sp.innerHTML = STICKERS.map(st => `
-        <button onclick="addStickerToActive('${st}')"
-          class="w-9 h-9 rounded-lg bg-white/10 hover:bg-amber-500/30 text-lg flex items-center justify-center transition">
-          ${st}
-        </button>
-      `).join('');
-
+      document.getElementById('themePresetGrid').innerHTML = Object.values(THEMES).map(t => `<button onclick="updateActiveEntryDecor('theme', '${t.id}')" class="flex items-center gap-2 p-2 rounded-xl border text-left text-xs ${entry.theme === t.id ? 'border-amber-400 bg-amber-500/20' : 'border-white/10 bg-white/5'}"><span>${t.icon}</span><span class="truncate">${t.label}</span></button>`).join('');
+      document.getElementById('stickerPalette').innerHTML = STICKERS.map(st => `<button onclick="addStickerToActive('${st}')" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-amber-500/30 text-lg flex items-center justify-center">${st}</button>`).join('');
       toggleModal('decorDrawer', true);
     }
 
-    function updateActiveEntryDecor(field, value) {
-      const entry = getEntryById(activeEntryId);
-      if (!entry) return;
-      entry[field] = value;
-      if (field === 'theme') entry.autoMood = false;
-      renderBook();
-      scheduleSave();
-      if (document.getElementById('decorDrawer').classList.contains('hidden') === false) {
-        openDecorDrawer();
-      }
-    }
+    function updateActiveEntryDecor(field, value) { const entry = getEntryById(activeEntryId); if (!entry) return; entry[field] = value; if (field === 'theme') entry.autoMood = false; renderBook(); scheduleSave(); if (!document.getElementById('decorDrawer').classList.contains('hidden')) openDecorDrawer(); }
+    function addStickerToActive(emoji) { const entry = getEntryById(activeEntryId); if (!entry) return; entry.stickers = entry.stickers || []; entry.stickers.push(emoji); renderBook(); scheduleSave(); }
+    function removeSticker(entryId, idx) { const entry = getEntryById(entryId); if (!entry?.stickers) return; entry.stickers.splice(idx, 1); renderBook(); scheduleSave(); }
 
-    function addStickerToActive(emoji) {
-      const entry = getEntryById(activeEntryId);
-      if (!entry) return;
-      if (!entry.stickers) entry.stickers = [];
-      entry.stickers.push(emoji);
-      renderBook();
-      scheduleSave();
-    }
+    function handleProfilePhoto(e) { const file = e.target.files?.[0]; if (!file) return; const r = new FileReader(); r.onload = (ev) => { state.profile.photo = ev.target.result; saveStateToDB(); renderBook(); }; r.readAsDataURL(file); e.target.value = ''; }
+    function triggerPhotoUpload() { if (!activeEntryId) return showToast('Pehle kisi diary page ko select karein.'); document.getElementById('photoFileInput').click(); }
+    function handleEntryPhotos(e) { const files = Array.from(e.target.files || []); const entry = getEntryById(activeEntryId); if (!entry || !files.length) return; entry.photos = entry.photos || []; let loaded = 0; files.forEach(file => { const r = new FileReader(); r.onload = (ev) => { entry.photos.push({ data: ev.target.result, caption: '' }); if (++loaded === files.length) { saveStateToDB(); renderBook(); } }; r.readAsDataURL(file); }); e.target.value = ''; }
+    function updatePhotoCaption(entryId, idx, val) { const e = getEntryById(entryId); if (e?.photos?.[idx]) { e.photos[idx].caption = val; scheduleSave(); } }
+    function removePhoto(entryId, idx) { const e = getEntryById(entryId); if (e?.photos) { e.photos.splice(idx, 1); renderBook(); saveStateToDB(); } }
 
-    function removeSticker(entryId, idx) {
-      const entry = getEntryById(entryId);
-      if (!entry || !entry.stickers) return;
-      entry.stickers.splice(idx, 1);
-      renderBook();
-      scheduleSave();
-    }
+    function exportBackupJson() { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `Meri_Jivan_Pustak_Backup_${new Date().toISOString().split('T')[0]}.json`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); showToast('Backup downloaded!'); }
+    function handleImportJson(e) { const file = e.target.files?.[0]; if (!file) return; const r = new FileReader(); r.onload = (ev) => { try { const parsed = JSON.parse(ev.target.result); if (parsed && Array.isArray(parsed.entries) && parsed.profile) { state = parsed; saveStateToDB(); toggleModal('backupModal', false); openBookTo(0); showToast('Restored!'); } } catch { showToast('Invalid JSON'); } }; r.readAsText(file); e.target.value = ''; }
 
-    /* ============================================================
-       10. PHOTO UPLOADS (PROFILE & DIARY PAGES)
-    ============================================================ */
-    function handleProfilePhoto(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        state.profile.photo = ev.target.result;
-        saveStateToDB();
-        renderBook();
-        showToast('Profile photo updated!');
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    }
-
-    function triggerPhotoUpload() {
-      if (!activeEntryId) return showToast('Pehle kisi diary page ko select karein.');
-      document.getElementById('photoFileInput').click();
-    }
-
-    function handleEntryPhotos(e) {
-      const files = Array.from(e.target.files || []);
-      const entry = getEntryById(activeEntryId);
-      if (!entry || files.length === 0) return;
-      if (!entry.photos) entry.photos = [];
-
-      let loaded = 0;
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          entry.photos.push({ data: ev.target.result, caption: '' });
-          loaded++;
-          if (loaded === files.length) {
-            saveStateToDB();
-            renderBook();
-            showToast(`${loaded} photo(s) added to page!`);
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-      e.target.value = '';
-    }
-
-    function updatePhotoCaption(entryId, idx, val) {
-      const entry = getEntryById(entryId);
-      if (!entry || !entry.photos?.[idx]) return;
-      entry.photos[idx].caption = val;
-      scheduleSave();
-    }
-
-    function removePhoto(entryId, idx) {
-      const entry = getEntryById(entryId);
-      if (!entry || !entry.photos) return;
-      entry.photos.splice(idx, 1);
-      renderBook();
-      saveStateToDB();
-    }
-
-    /* ============================================================
-       11. BACKUP EXPORT / IMPORT JSON
-    ============================================================ */
-    function exportBackupJson() {
-      try {
-        const dataStr = JSON.stringify(state, null, 2);
-        const blob = new Blob([dataStr], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        const safeName = (state.bookTitle || 'Meri_Jivan_Pustak').replace(/[^a-z0-9]+/gi, '_');
-        a.href = url;
-        a.download = `${safeName}_Backup_${new Date().toISOString().split('T')[0]}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('Backup file downloaded!');
-      } catch (err) {
-        showToast('Backup export failed.');
-      }
-    }
-
-    function handleImportJson(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed && Array.isArray(parsed.entries) && parsed.profile) {
-            state = parsed;
-            saveStateToDB();
-            toggleModal('backupModal', false);
-            openBookTo(0);
-            showToast('Backup restored successfully!');
-          } else {
-            showToast('Invalid backup file format.');
-          }
-        } catch (err) {
-          showToast('Could not read JSON file.');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    }
-
-    /* ============================================================
-       12. HELPERS & INITIALIZATION
-    ============================================================ */
-    function toggleModal(id, show) {
-      const el = document.getElementById(id);
-      if (el) el.classList.toggle('hidden', !show);
-    }
-
+    function toggleModal(id, show) { document.getElementById(id)?.classList.toggle('hidden', !show); }
     let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden', 'toast-enter');
-      void el.offsetWidth;
-      el.classList.add('toast-enter');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
-    }
+    function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden', 'toast-enter'); void el.offsetWidth; el.classList.add('toast-enter'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 2600); }
+    function formatDisplayDate(iso) { try { return new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return iso; } }
+    function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function escapeAttr(str) { return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-    function formatDisplayDate(iso) {
-      try {
-        const d = new Date(iso + 'T00:00:00');
-        return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-      } catch {
-        return iso;
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
-    function escapeAttr(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
-    // Keyboard Arrows Navigation (ignored while typing)
     window.addEventListener('keydown', (e) => {
       const tag = document.activeElement?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -1617,19 +978,22 @@
       if (e.key === 'ArrowLeft') prevSpread();
     });
 
+    // Only re-render on real orientation/width changes — NOT while typing with mobile keyboard open
     window.addEventListener('resize', () => {
-      if (!isCoverOpen) renderBook();
+      const tag = document.activeElement?.tagName;
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      const widthChanged = Math.abs(window.innerWidth - lastViewportWidth) > 40;
+      lastViewportWidth = window.innerWidth;
+      if (!isCoverOpen && !isTyping && widthChanged) renderBook();
     });
 
     window.addEventListener('load', async () => {
       try {
         await openDatabase();
         const saved = await loadStateFromDB();
-        if (saved && Array.isArray(saved.entries)) {
-          state = saved;
-        }
+        if (saved && Array.isArray(saved.entries)) state = saved;
       } catch (err) {
-        console.warn('IndexedDB unavailable, using in-memory session.', err);
+        console.warn('IndexedDB unavailable', err);
       }
       syncCoverInfo();
       updateToolbarButtons();
