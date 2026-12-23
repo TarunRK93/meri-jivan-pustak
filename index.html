@@ -295,7 +295,7 @@
         <span class="w-8 h-8 rounded-lg btn-gold flex items-center justify-center shadow font-display font-bold text-base">📖</span>
         <div class="text-left leading-tight">
           <h1 id="headerBookTitle" class="font-display font-semibold text-sm sm:text-base tracking-wide text-amber-50">Meri Jivan Pustak</h1>
-          <p class="text-[11px] text-amber-200/70">Offline Life Journal • Auto-Saved</p>
+          <p class="text-[11px] text-amber-200/70">Private Offline Journal • Auto-Saved</p>
         </div>
       </button>
     </div>
@@ -305,7 +305,7 @@
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Saved
       </span>
       <button onclick="toggleModal('backupModal', true)" class="px-3 py-1.5 rounded-lg bg-amber-950/70 hover:bg-amber-900/70 border border-amber-500/30 text-amber-100 text-xs font-medium transition">
-        Backup / Restore
+        Share / Backup
       </button>
     </div>
   </header>
@@ -453,18 +453,32 @@
     </div>
   </div>
 
-  <!-- BACKUP MODAL -->
+  <!-- SHARE / BACKUP / RESET MODAL -->
   <div id="backupModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="toggleModal('backupModal', false)" class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
     <div class="relative w-full max-w-md bg-[#2b1a12] border border-amber-500/35 rounded-2xl p-5 text-amber-50 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-display text-lg font-bold text-amber-200">Backup & Restore</h3>
+        <h3 class="font-display text-lg font-bold text-amber-200">Share, Backup & Reset</h3>
         <button onclick="toggleModal('backupModal', false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20">✕</button>
       </div>
-      <p class="text-xs text-amber-100/80 leading-relaxed">Data browser ke <b>IndexedDB</b> me safe rehta hai. Extra safety ke liye JSON backup download karein.</p>
+      <p class="text-xs text-amber-100/80 leading-relaxed">
+        Aapka sara likha hua data sirf aapke phone ke <b>IndexedDB</b> me private rehta hai. Link share karne par friend ko sirf fresh demo diary dikhegi.
+      </p>
       <div class="space-y-2.5">
-        <button onclick="exportBackupJson()" class="w-full py-2.5 rounded-xl btn-gold text-sm font-semibold transition">⬇️ Export / Download Backup (.json)</button>
-        <button onclick="document.getElementById('importJsonInput').click()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-400/30 text-amber-100 text-sm font-medium transition">⬆️ Import / Restore from Backup</button>
+        <button onclick="shareFreshAppLink()" class="w-full py-2.5 rounded-xl bg-emerald-700/80 hover:bg-emerald-600 text-white text-sm font-semibold transition">
+          🔗 Share Fresh App Link (No Personal Data)
+        </button>
+        <button onclick="exportBackupJson()" class="w-full py-2.5 rounded-xl btn-gold text-sm font-semibold transition">
+          ⬇️ Export My Private Backup (.json)
+        </button>
+        <button onclick="document.getElementById('importJsonInput').click()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-400/30 text-amber-100 text-sm font-medium transition">
+          ⬆️ Import / Restore Backup
+        </button>
+        <div class="pt-2 border-t border-white/10">
+          <button onclick="resetToDemoState()" class="w-full py-2 rounded-xl bg-red-900/45 hover:bg-red-800/70 border border-red-500/30 text-red-100 text-xs font-medium transition">
+            🧹 Clear My Data & Reset to Demo
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -563,22 +577,53 @@
       el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${text === 'Saved' ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'}"></span> ${text}`;
     }
 
+    /* 100% CLEAN DEMO DEFAULT STATE (NO PERSONAL DATA) */
     function createDefaultState() {
       return {
         bookTitle: 'Meri Jivan Pustak',
-        bookSubtitle: 'Janam Se Aaj Tak Aur Aage Ki Kahani',
+        bookSubtitle: 'Meri Kahani, Meri Yaadein',
         profile: {
-          photo: '', fullName: 'Aapka Naam', nickname: 'Nickname', dob: '',
-          birthPlace: 'Ahmedabad, Gujarat', bloodGroup: '',
-          bio: 'Har din ek nayi kahani hai. Yeh meri zindagi ki kitaab hai — bachpan se aaj tak ki saari yaadein, khushiyan aur sabaq.',
+          photo: '',
+          fullName: 'Aapka Naam',
+          nickname: '',
+          dob: '',
+          birthPlace: '',
+          bloodGroup: '',
+          bio: 'Har din ek nayi kahani hai. Yahan apni pasandida baatein, sapne aur zindagi ke khaas lamhe likhein.',
           frameStyle: 'ornate'
         },
         entries: [
           {
-            id: 'entry_' + Date.now() + '_1', isDated: false, date: '', eraLabel: 'Bachpan Ki Yaad',
-            title: 'Mera Pehla Kadam Aur Bachpan', category: 'Yaadein',
-            content: 'Mujhe apne bachpan ki kuch pyari yaadein aaj bhi yaad hain.',
-            theme: 'childhood', autoMood: true, paperStyle: 'lined', borderStyle: 'ornate', font: 'font-hand', stickers: ['🧸', '✨'], photos: []
+            id: 'demo_1',
+            isDated: false,
+            date: '',
+            eraLabel: 'Welcome Note',
+            title: 'Aapki Nayi Diary Mein Swagat Hai ✨',
+            category: 'Special Moment',
+            content: 'Yeh ek sample (demo) page hai taaki aap dekh sakein ki aapki kitaab kaisi dikhti hai.\n\nAap is page ko apni pasand se edit kar sakte hain, delete kar sakte hain, ya neeche "+ New Page" dabayein aur apni pehli yaad likhna shuru karein. Jo bhi aap likhenge wo sirf aapke hi phone mein private aur safe rahega!',
+            theme: 'khushi',
+            autoMood: true,
+            paperStyle: 'lined',
+            borderStyle: 'ornate',
+            font: 'font-hand',
+            stickers: ['✨', '🪶'],
+            photos: []
+          },
+          {
+            id: 'demo_2',
+            isDated: true,
+            date: new Date().toISOString().split('T')[0],
+            eraLabel: '',
+            title: 'Chhoti-Chhoti Khushiyan (Example)',
+            category: 'Yaadein',
+            content: 'Tip: Jab aap "khushi", "dukh", "barish", "travel" ya "pyar" jaise words likhenge, to page ka decoration aur color apne aap mood ke hisaab se badal jayega!\n\nAap upar "Share / Backup" se apni diary ka JSON backup bhi save rakh sakte hain.',
+            theme: 'travel',
+            autoMood: true,
+            paperStyle: 'plain',
+            borderStyle: 'double',
+            font: 'font-hand',
+            stickers: ['🌿', '💫'],
+            photos: []
           }
         ]
       };
@@ -660,8 +705,8 @@
       const title = state.bookTitle || 'Meri Jivan Pustak';
       document.getElementById('headerBookTitle').textContent = title;
       document.getElementById('coverBookTitle').textContent = title;
-      document.getElementById('coverSubtitle').textContent = state.bookSubtitle || 'Janam Se Aaj Tak Aur Aage Ki Kahani';
-      document.getElementById('coverOwnerName').textContent = state.profile.fullName || 'Your Name';
+      document.getElementById('coverSubtitle').textContent = state.bookSubtitle || 'Meri Kahani, Meri Yaadein';
+      document.getElementById('coverOwnerName').textContent = state.profile.fullName || 'Aapka Naam';
       const emblem = document.getElementById('coverEmblem');
       emblem.innerHTML = state.profile.photo
         ? `<img src="${state.profile.photo}" alt="Profile" class="w-full h-full object-cover" />`
@@ -748,12 +793,12 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs mt-1">
             <div>
               <label class="text-[10px] uppercase tracking-wider text-stone-500 font-semibold">Full Name</label>
-              <input value="${escapeAttr(p.fullName)}" oninput="state.profile.fullName=this.value; syncCoverInfo(); scheduleSave();"
+              <input value="${escapeAttr(p.fullName)}" oninput="state.profile.fullName=this.value; syncCoverInfo(); scheduleSave();" placeholder="Apna naam likhein"
                 class="w-full mt-0.5 bg-white/60 border border-stone-300/60 rounded-lg px-2.5 py-1.5 font-medium focus:outline-none focus:border-amber-600" />
             </div>
             <div>
               <label class="text-[10px] uppercase tracking-wider text-stone-500 font-semibold">Nickname</label>
-              <input value="${escapeAttr(p.nickname)}" oninput="state.profile.nickname=this.value; scheduleSave();"
+              <input value="${escapeAttr(p.nickname)}" oninput="state.profile.nickname=this.value; scheduleSave();" placeholder="Optional"
                 class="w-full mt-0.5 bg-white/60 border border-stone-300/60 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-600" />
             </div>
             <div>
@@ -770,7 +815,7 @@
             </div>
             <div class="sm:col-span-2">
               <label class="text-[10px] uppercase tracking-wider text-stone-500 font-semibold">Birth Place / City</label>
-              <input value="${escapeAttr(p.birthPlace)}" oninput="state.profile.birthPlace=this.value; scheduleSave();"
+              <input value="${escapeAttr(p.birthPlace)}" oninput="state.profile.birthPlace=this.value; scheduleSave();" placeholder="Apna shehar likhein"
                 class="w-full mt-0.5 bg-white/60 border border-stone-300/60 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-amber-600" />
             </div>
           </div>
@@ -961,6 +1006,33 @@
     function updatePhotoCaption(entryId, idx, val) { const e = getEntryById(entryId); if (e?.photos?.[idx]) { e.photos[idx].caption = val; scheduleSave(); } }
     function removePhoto(entryId, idx) { const e = getEntryById(entryId); if (e?.photos) { e.photos.splice(idx, 1); renderBook(); saveStateToDB(); } }
 
+    /* SHARE FRESH APP LINK (NO PERSONAL DATA SHARED) */
+    function shareFreshAppLink() {
+      const shareUrl = window.location.origin + window.location.pathname;
+      if (navigator.share) {
+        navigator.share({
+          title: 'Meri Jivan Pustak',
+          text: 'Apni personal offline life journal banayein! Aapka data sirf aapke phone mein safe rahega.',
+          url: shareUrl
+        }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showToast('Fresh app link copied! (No data shared)');
+        }).catch(() => showToast('Link: ' + shareUrl));
+      } else {
+        showToast('Link: ' + shareUrl);
+      }
+    }
+
+    function resetToDemoState() {
+      if (!confirm('Kya aap apna saara local data hata kar fresh demo diary shuru karna chahte hain? (Pehle Backup JSON download kar lein!)')) return;
+      state = createDefaultState();
+      saveStateToDB();
+      toggleModal('backupModal', false);
+      openBookTo(0);
+      showToast('Fresh demo diary restored!');
+    }
+
     function exportBackupJson() { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `Meri_Jivan_Pustak_Backup_${new Date().toISOString().split('T')[0]}.json`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); showToast('Backup downloaded!'); }
     function handleImportJson(e) { const file = e.target.files?.[0]; if (!file) return; const r = new FileReader(); r.onload = (ev) => { try { const parsed = JSON.parse(ev.target.result); if (parsed && Array.isArray(parsed.entries) && parsed.profile) { state = parsed; saveStateToDB(); toggleModal('backupModal', false); openBookTo(0); showToast('Restored!'); } } catch { showToast('Invalid JSON'); } }; r.readAsText(file); e.target.value = ''; }
 
@@ -978,7 +1050,6 @@
       if (e.key === 'ArrowLeft') prevSpread();
     });
 
-    // Only re-render on real orientation/width changes — NOT while typing with mobile keyboard open
     window.addEventListener('resize', () => {
       const tag = document.activeElement?.tagName;
       const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
